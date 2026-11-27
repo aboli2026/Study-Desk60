@@ -354,7 +354,7 @@ export const ImageZoomLightbox: React.FC<ImageZoomLightboxProps> = ({
           <span
             onClick={resetZoom}
             className="px-2 py-0.5 text-xs sm:text-sm font-mono font-bold text-neutral-200 cursor-pointer hover:text-white min-w-[50px] text-center"
-            title="دوبار کلیک یا کلیک برای ریست به ۱۰۰٪"
+            title="دوبار کلیک یا کلیک برای ریست به 100%"
           >
             {Math.round(scale * 100)}%
           </span>

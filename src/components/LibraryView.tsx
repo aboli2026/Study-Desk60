@@ -29,7 +29,7 @@ import {
   ArrowDownAZ,
   ArrowUpAZ,
 } from 'lucide-react';
-import { StudyFile, FileCategory, NoteItem, StickyNoteItem, extractTimestampFromAny } from '../types';
+import { StudyFile, FileCategory, NoteItem, StickyNoteItem, extractTimestampFromAny, toEnglishDigits } from '../types';
 import { getFileEditsFromStorage, getStudyFileById } from '../utils/fileStorage';
 import { exportAnnotatedPdf } from '../utils/exportPdf';
 import { normalizePersianSearchText, HighlightedText } from '../utils/searchHighlight';
@@ -293,7 +293,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       if (diffHours < 24) return `${diffHours} ساعت قبل`;
       if (diffDays === 1) return 'دیروز';
       if (diffDays < 7) return `${diffDays} روز قبل`;
-      return d.toLocaleDateString('fa-IR');
+      return toEnglishDigits(d.toLocaleDateString('fa-IR-u-nu-latn'));
     } catch {
       return '';
     }
@@ -1439,7 +1439,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                         {pageCount > 0 ? `صفحه ${currentPage} از ${pageCount}` : formatFileSize(file.size) || 'آماده مطالعه'}
                       </span>
                       <span className={isCompleted ? 'text-emerald-600 font-bold' : 'text-neutral-600'}>
-                        {isCompleted ? 'تکمیل شد' : pageCount > 0 ? `${percent}٪` : ''}
+                        {isCompleted ? 'تکمیل شد' : pageCount > 0 ? `${percent}%` : ''}
                       </span>
                     </div>
 

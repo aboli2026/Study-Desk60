@@ -357,8 +357,14 @@ export function extractTimestampFromAny(id?: string, dateStr?: string): number {
   return 0;
 }
 
+export function toEnglishDigits(value: number | string): string {
+  return String(value)
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+}
+
 const FA_DATE_FORMATTER: Intl.DateTimeFormat | null =
-  typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('fa-IR') : null;
+  typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('fa-IR-u-nu-latn') : null;
 const FORMAT_DATE_CACHE = new Map<string, string>();
 const MAX_FORMAT_DATE_CACHE = 2000;
 
@@ -386,17 +392,15 @@ export function formatDisplayDate(dateStr?: string): string {
     if (!isNaN(parsed) && parsed > 0) {
       try {
         if (FA_DATE_FORMATTER) {
-          return storeCache(FA_DATE_FORMATTER.format(parsed));
+          return storeCache(toEnglishDigits(FA_DATE_FORMATTER.format(parsed)));
         }
-        return storeCache(new Date(parsed).toLocaleDateString('fa-IR'));
+        return storeCache(toEnglishDigits(new Date(parsed).toLocaleDateString('fa-IR-u-nu-latn')));
       } catch {}
     }
   }
 
-  // Convert Persian/Arabic digits to English digits for analysis
-  const normalizedDigits = cleanStr
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+  // Convert Persian/Arabic digits to English digits for analysis & display
+  const normalizedDigits = toEnglishDigits(cleanStr);
   const parts = normalizedDigits.match(/\d+/g)?.map(Number) || [];
   if (parts.length >= 3) {
     let y = parts[0];
@@ -408,7 +412,7 @@ export function formatDisplayDate(dateStr?: string): string {
       d = tmp;
     }
     if (y >= 1200 && y <= 1600) {
-      return storeCache(`${y}/${m}/${d}`.replace(/\d/g, (ch) => '۰۱۲۳۴۵۶۷۸۹'[Number(ch)]));
+      return storeCache(`${y}/${m}/${d}`);
     }
   }
 
@@ -416,11 +420,11 @@ export function formatDisplayDate(dateStr?: string): string {
   if (!isNaN(parsed) && parsed > 0) {
     try {
       if (FA_DATE_FORMATTER) {
-        return storeCache(FA_DATE_FORMATTER.format(parsed));
+        return storeCache(toEnglishDigits(FA_DATE_FORMATTER.format(parsed)));
       }
-      return storeCache(new Date(parsed).toLocaleDateString('fa-IR'));
+      return storeCache(toEnglishDigits(new Date(parsed).toLocaleDateString('fa-IR-u-nu-latn')));
     } catch {}
   }
-  return storeCache(cleanStr);
+  return storeCache(normalizedDigits);
 }
 

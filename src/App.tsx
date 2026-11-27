@@ -12,6 +12,7 @@ import {
   PerformanceSettings,
   DEFAULT_PERFORMANCE_SETTINGS,
   StickyNoteItem,
+  toEnglishDigits,
 } from './types';
 import { Navigation } from './components/Navigation';
 import { OpenFileView } from './components/OpenFileView';
@@ -190,9 +191,9 @@ export default function App() {
       {
         id: '1',
         title: 'نکات فصل اول - مقدمه',
-        content: 'تعاریف پایه و مفاهیم اصلی بررسی شد. برای جلسه بعدی مثال‌های صفحه ۱۲ مرور شود.',
-        createdAt: '۱۴۰۳/۰۷/۱۵',
-        updatedAt: '۱۴۰۳/۰۷/۱۵',
+        content: 'تعاریف پایه و مفاهیم اصلی بررسی شد. برای جلسه بعدی مثال‌های صفحه 12 مرور شود.',
+        createdAt: '1403/07/15',
+        updatedAt: '1403/07/15',
       },
     ];
   });
@@ -521,7 +522,7 @@ export default function App() {
             type: sessionType,
             durationMinutes: minutes,
             timestamp: dateObj.toISOString(),
-            date: dateObj.toLocaleDateString('fa-IR'),
+            date: toEnglishDigits(dateObj.toLocaleDateString('fa-IR-u-nu-latn')),
             createdAt: startTime,
             fileName,
             source: isFile ? 'file' : 'app',
@@ -603,7 +604,7 @@ export default function App() {
           type: mode,
           durationMinutes: durationMins,
           timestamp: startTime.toISOString(),
-          date: startTime.toLocaleDateString('fa-IR'),
+          date: toEnglishDigits(startTime.toLocaleDateString('fa-IR-u-nu-latn')),
           createdAt: startTime.getTime(),
           fileName: fileName,
           source: 'pomodoro',
@@ -643,7 +644,7 @@ export default function App() {
               type: pomodoroMode,
               durationMinutes: elapsedMins,
               timestamp: startTime.toISOString(),
-              date: startTime.toLocaleDateString('fa-IR'),
+              date: toEnglishDigits(startTime.toLocaleDateString('fa-IR-u-nu-latn')),
               createdAt: startTime.getTime(),
               source: 'pomodoro',
             });
@@ -673,7 +674,7 @@ export default function App() {
               type: sessionType,
               durationMinutes: bgMins,
               timestamp: startTime.toISOString(),
-              date: startTime.toLocaleDateString('fa-IR'),
+              date: toEnglishDigits(startTime.toLocaleDateString('fa-IR-u-nu-latn')),
               createdAt: startTime.getTime(),
               fileName: isFile ? currentFile.name : undefined,
               source: isFile ? 'file' : 'app',
@@ -1572,7 +1573,13 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'analytics' && <AnalyticsView />}
+        {activeTab === 'analytics' && (
+          <AnalyticsView
+            sessions={sessions}
+            files={studyFiles}
+            onOpenFileAtPage={handleOpenFileAtPage}
+          />
+        )}
 
         {activeTab === 'settings' && (
           <SettingsView

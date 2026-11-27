@@ -331,37 +331,37 @@ export const PomodoroView: React.FC<PomodoroViewProps> = ({
             type="button"
             onClick={() => onAddTime(-5)}
             className="flex items-center gap-0.5 px-3 py-1.5 text-[11px] font-mono font-semibold text-neutral-700 hover:text-neutral-900 bg-white rounded-xl shadow-[0_6px_16px_-3px_rgba(0,0,0,0.10),0_2px_6px_-1px_rgba(0,0,0,0.06)] cursor-pointer ios-spring-tool"
-            title="کاهش ۵ دقیقه"
+            title="کاهش 5 دقیقه"
           >
             <Minus className="w-3 h-3" />
-            <span>۵ دقیقه</span>
+            <span>5 دقیقه</span>
           </button>
           <button
             type="button"
             onClick={() => onAddTime(1)}
             className="flex items-center gap-0.5 px-3 py-1.5 text-[11px] font-mono font-semibold text-neutral-700 hover:text-neutral-900 bg-white rounded-xl shadow-[0_6px_16px_-3px_rgba(0,0,0,0.10),0_2px_6px_-1px_rgba(0,0,0,0.06)] cursor-pointer ios-spring-tool"
-            title="افزودن ۱ دقیقه"
+            title="افزودن 1 دقیقه"
           >
             <Plus className="w-3 h-3" />
-            <span>۱ دقیقه</span>
+            <span>1 دقیقه</span>
           </button>
           <button
             type="button"
             onClick={() => onAddTime(5)}
             className="flex items-center gap-0.5 px-3 py-1.5 text-[11px] font-mono font-semibold text-neutral-700 hover:text-neutral-900 bg-white rounded-xl shadow-[0_6px_16px_-3px_rgba(0,0,0,0.10),0_2px_6px_-1px_rgba(0,0,0,0.06)] cursor-pointer ios-spring-tool"
-            title="افزودن ۵ دقیقه"
+            title="افزودن 5 دقیقه"
           >
             <Plus className="w-3 h-3" />
-            <span>۵ دقیقه</span>
+            <span>5 دقیقه</span>
           </button>
           <button
             type="button"
             onClick={() => onAddTime(10)}
             className="flex items-center gap-0.5 px-3 py-1.5 text-[11px] font-mono font-semibold text-neutral-700 hover:text-neutral-900 bg-white rounded-xl shadow-[0_6px_16px_-3px_rgba(0,0,0,0.10),0_2px_6px_-1px_rgba(0,0,0,0.06)] cursor-pointer ios-spring-tool"
-            title="افزودن ۱۰ دقیقه"
+            title="افزودن 10 دقیقه"
           >
             <Plus className="w-3 h-3" />
-            <span>۱۰ دقیقه</span>
+            <span>10 دقیقه</span>
           </button>
         </div>
 

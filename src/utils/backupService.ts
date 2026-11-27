@@ -175,7 +175,7 @@ export function base64ToArrayBuffer(base64: string): ArrayBuffer {
  * Formats byte size to human-readable string (KB, MB, GB).
  */
 export function formatBytes(bytes: number, decimals: number = 1): string {
-  if (!bytes || bytes === 0) return '۰ بایت';
+  if (!bytes || bytes === 0) return '0 بایت';
   const k = 1024;
   const dm = decimals < 0 ? 0 : decimals;
   const sizes = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت'];
@@ -214,7 +214,7 @@ export async function downloadFullWorkspaceBackupFile(
   for (let i = 0; i < totalFiles; i++) {
     const file = files[i];
     const percent = Math.round(((i + 1) / (totalFiles + 2)) * 100);
-    onProgress?.(`در حال بسته‌بندی فایل (${i + 1} از ${totalFiles}): ${file.name} (${percent}٪)`, i + 1, totalFiles + 2);
+    onProgress?.(`در حال بسته‌بندی فایل (${i + 1} از ${totalFiles}): ${file.name} (${percent}%)`, i + 1, totalFiles + 2);
 
     // Yield to the event loop so the UI updates and GC can reclaim memory
     await new Promise((r) => setTimeout(r, 0));
@@ -733,7 +733,7 @@ export async function restoreFullWorkspaceBackup(
     const item = backupFiles[i];
     const percent = Math.round(((i + 1) / (totalFiles + 3)) * 100);
     onProgress?.(
-      `در حال بازیابی فایل (${i + 1} از ${totalFiles}): ${item.name} (${percent}٪)`,
+      `در حال بازیابی فایل (${i + 1} از ${totalFiles}): ${item.name} (${percent}%)`,
       i + 1,
       totalFiles + 3
     );

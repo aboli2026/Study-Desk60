@@ -27,7 +27,7 @@ interface PomodoroSettingsModalProps {
 
 const SOUND_OPTIONS: { id: PomodoroSound; label: string; desc: string }[] = [
   { id: 'crystal', label: 'کریستالی مینیمال', desc: 'صدای هارمونیک شفاف، آرام و بسیار سبک' },
-  { id: 'zen', label: 'ناقوس ذن (۴۳۲ هرتز)', desc: 'آوای عمیق و آرامش‌بخش کاسه تبتی' },
+  { id: 'zen', label: 'ناقوس ذن (432 هرتز)', desc: 'آوای عمیق و آرامش‌بخش کاسه تبتی' },
   { id: 'marimba', label: 'ماریمبا چوبی', desc: 'دو نت چوبی گرم و کوتاه و بدون خشونت' },
   { id: 'bell', label: 'زنگ ملایم', desc: 'صدای زنگ کلاسیک لطیف با افت تدریجی' },
 ];

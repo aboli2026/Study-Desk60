@@ -749,7 +749,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     </div>
                   </div>
                   <span className="text-xs font-mono font-bold text-neutral-900 tabular-nums bg-neutral-100/90 px-3 py-1 rounded-lg">
-                    {eyeComfortSettings.brightness}٪
+                    {eyeComfortSettings.brightness}%
                   </span>
                 </div>
 
@@ -766,7 +766,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     })
                   }
                   color="neutral"
-                  unit="٪"
+                  unit="%"
                   leftIcon={<Sun className="w-4 h-4 text-neutral-400" />}
                   rightIcon={<Sun className="w-5 h-5 text-neutral-400" />}
                 />
@@ -785,7 +785,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       </span>
                     </div>
                     <span className="text-xs font-mono font-bold text-neutral-800 tabular-nums bg-white shadow-xs px-3 py-1 rounded-lg">
-                      {eyeComfortSettings.warmth}٪
+                      {eyeComfortSettings.warmth}%
                     </span>
                   </div>
 
@@ -801,7 +801,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       })
                     }
                     color="neutral"
-                    unit="٪"
+                    unit="%"
                   />
                 </div>
               )}
@@ -821,14 +821,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               >
                 <div className="flex items-center justify-between text-xs font-bold mb-2">
                   <span>فصل اول: ساختار یادگیری و تمرکز عمیق</span>
-                  <span className={`text-[11px] ${previewMuted}`}>صفحه ۱ از ۲۴</span>
+                  <span className={`text-[11px] ${previewMuted}`}>صفحه 1 از 24</span>
                 </div>
                 <p className="text-xs sm:text-sm leading-relaxed mb-3">
                   تحقیقات نشان می‌دهد تنظیم بهینه نور صفحه متناسب با روشنایی محیط، خستگی عضله‌های
-                  چشم را تا ۶۵ درصد کاهش داده و بازدهی جلسات مطالعه را به حداکثر می‌رساند.
+                  چشم را تا 65 درصد کاهش داده و بازدهی جلسات مطالعه را به حداکثر می‌رساند.
                 </p>
                 <div className={`p-3 rounded-xl text-xs font-medium ${previewHighlight}`}>
-                  نکته کلیدی: هر ۴۵ دقیقه به مدت ۲۰ ثانیه به فاصله‌ای دور نگاه کنید تا چشم استراحت
+                  نکته کلیدی: هر 45 دقیقه به مدت 20 ثانیه به فاصله‌ای دور نگاه کنید تا چشم استراحت
                   کند.
                 </div>
               </div>
@@ -963,7 +963,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="p-5 flex items-center justify-between gap-4">
                 <div>
                   <span className="text-sm font-semibold text-neutral-900 block">
-                    قفل زاویه خط‌کش روی ۹۰ درجه
+                    قفل زاویه خط‌کش روی 90 درجه
                   </span>
                   <span className="text-xs text-neutral-500 block mt-0.5">
                     خطوط رسم شده با خط‌کش به صورت افقی یا عمودی دقیق ثبت می‌شوند

@@ -2567,7 +2567,7 @@ export const OpenFileView: React.FC<OpenFileViewProps> = ({
               <button
                 onClick={handleResetZoom}
                 className="px-1.5 py-0.5 text-[11px] font-mono font-semibold text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-md tabular-nums transition-colors cursor-pointer"
-                title="اندازه پیش‌فرض (۱۲۰٪)"
+                title="اندازه پیش‌فرض (120%)"
               >
                 {Math.round(scale * 100)}%
               </button>
@@ -3284,11 +3284,11 @@ export const OpenFileView: React.FC<OpenFileViewProps> = ({
               </button>
             </div>
 
-            {/* 90-Degree Lock Toggle (قفل ۹۰ درجه برای جلوگیری از خط شیب‌دار) */}
+            {/* 90-Degree Lock Toggle (قفل 90 درجه برای جلوگیری از خط شیب‌دار) */}
             <div className="flex items-center justify-between gap-3 p-2.5 mb-3 bg-neutral-100/75 rounded-xl whitespace-normal">
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-bold text-neutral-800">قفل ۹۰ درجه</span>
+                  <span className="text-xs font-bold text-neutral-800">قفل 90 درجه</span>
                   <span
                     className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                       rulerLock90 ? 'bg-neutral-900 text-white' : 'bg-neutral-200 text-neutral-600'
@@ -3307,7 +3307,7 @@ export const OpenFileView: React.FC<OpenFileViewProps> = ({
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none ios-spring-tool ${
                   rulerLock90 ? 'bg-neutral-900' : 'bg-neutral-300'
                 }`}
-                title={rulerLock90 ? 'قفل ۹۰ درجه: روشن' : 'قفل ۹۰ درجه: خاموش'}
+                title={rulerLock90 ? 'قفل 90 درجه: روشن' : 'قفل 90 درجه: خاموش'}
               >
                 <span
                   style={{
@@ -4119,7 +4119,7 @@ export const OpenFileView: React.FC<OpenFileViewProps> = ({
                   <span>تنظیم روشنایی صفحه</span>
                 </span>
                 <span className="font-mono font-bold text-neutral-900 tabular-nums bg-neutral-100 px-2 py-0.5 rounded-lg text-[11px]">
-                  {eyeComfortSettings.brightness}٪
+                  {eyeComfortSettings.brightness}%
                 </span>
               </div>
 

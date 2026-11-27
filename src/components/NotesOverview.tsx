@@ -36,7 +36,7 @@ import {
   ArrowUpAZ,
   Edit3,
 } from 'lucide-react';
-import { NoteItem, NoteFolder, StudyFile, StickyNoteItem, StudyTask, extractTimestampFromAny, formatDisplayDate } from '../types';
+import { NoteItem, NoteFolder, StudyFile, StickyNoteItem, StudyTask, extractTimestampFromAny, formatDisplayDate, toEnglishDigits } from '../types';
 
 export type NoteSortOption = 'newest' | 'oldest';
 
@@ -869,7 +869,7 @@ export const NotesOverview: React.FC<NotesOverviewProps> = ({
               ? {
                   ...t,
                   completed: true,
-                  completedAt: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
+                  completedAt: toEnglishDigits(new Date().toLocaleTimeString('fa-IR-u-nu-latn', { hour: '2-digit', minute: '2-digit' })),
                   completedTimestamp: new Date().toISOString(),
                 }
               : t
@@ -2728,7 +2728,7 @@ export const NotesOverview: React.FC<NotesOverviewProps> = ({
                                 {/* Completed timestamp badge */}
                                 {task.completedAt && (
                                   <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-950/70 px-2 py-0.5 rounded-md shadow-2xs shrink-0 whitespace-nowrap">
-                                    <span>انجام شد در {task.completedAt}</span>
+                                    <span>انجام شد در {toEnglishDigits(task.completedAt)}</span>
                                   </span>
                                 )}
 
@@ -3921,7 +3921,7 @@ export const NotesOverview: React.FC<NotesOverviewProps> = ({
                   autoFocus
                   value={taskTitleInput}
                   onChange={(e) => setTaskTitleInput(e.target.value)}
-                  placeholder="مثال: مطالعه فصل ۳ یا حل تمرین‌ها"
+                  placeholder="مثال: مطالعه فصل 3 یا حل تمرین‌ها"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100/80 focus:bg-white focus:ring-2 focus:ring-neutral-900/10 focus:outline-none text-xs sm:text-sm text-neutral-900 shadow-2xs transition-all"
                 />
               </div>

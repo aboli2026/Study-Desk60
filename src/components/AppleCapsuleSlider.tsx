@@ -27,7 +27,7 @@ export const AppleCapsuleSlider: React.FC<AppleCapsuleSliderProps> = ({
   leftIcon,
   rightIcon,
   showPercentInside = true,
-  unit = '٪',
+  unit = '%',
   className = '',
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);

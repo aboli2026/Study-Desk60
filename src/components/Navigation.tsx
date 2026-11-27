@@ -159,7 +159,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               />
               <span className="text-neutral-600 font-medium truncate text-[10px] sm:text-[11px]">
                 {perfStats.refreshRate >= 120
-                  ? 'نمایشگر ۱۲۰ هرتز'
+                  ? 'نمایشگر 120 هرتز'
                   : `نمایشگر ${perfStats.refreshRate} هرتز`}
               </span>
             </div>
